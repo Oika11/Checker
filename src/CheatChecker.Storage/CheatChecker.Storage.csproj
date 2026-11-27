@@ -3,5 +3,7 @@
   <ItemGroup>
     <ProjectReference Include="..\CheatChecker.Core\CheatChecker.Core.csproj" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.0" />
+    <!-- Override vulnerable transitive native SQLite (GHSA-2m69-gcr7-jv3q affects lib.e_sqlite3 <= 2.1.11). -->
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
   </ItemGroup>
 </Project>
