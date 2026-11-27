@@ -2,6 +2,6 @@
   <PropertyGroup><RootNamespace>CheatChecker.Storage</RootNamespace></PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\CheatChecker.Core\CheatChecker.Core.csproj" />
-    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.0" />
   </ItemGroup>
 </Project>
