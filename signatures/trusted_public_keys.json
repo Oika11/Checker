@@ -1,0 +1,4 @@
+{
+  "comment": "Base64 SubjectPublicKeyInfo (ECDSA P-256) keys allowed to sign signature databases and manifests. Empty until the server administration generates a key in the Signature Management Center and adds the PUBLIC key here.",
+  "keys": []
+}

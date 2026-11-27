@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><RootNamespace>CheatChecker.Scanners</RootNamespace></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CheatChecker.Core\CheatChecker.Core.csproj" />
+    <ProjectReference Include="..\CheatChecker.Windows\CheatChecker.Windows.csproj" />
+    <ProjectReference Include="..\CheatChecker.Signatures\CheatChecker.Signatures.csproj" />
+    <ProjectReference Include="..\CheatChecker.Evidence\CheatChecker.Evidence.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore CheatChecker.slnx
+
+      - name: Vulnerable / deprecated dependency check
+        shell: pwsh
+        run: |
+          dotnet list CheatChecker.slnx package --vulnerable --include-transitive | Tee-Object -FilePath vuln.txt
+          if (Select-String -Path vuln.txt -Pattern 'has the following vulnerable packages') { throw 'Vulnerable packages found' }
+
+      - name: Build (Release)
+        run: dotnet build CheatChecker.slnx -c Release --no-restore
+
+      - name: Unit tests
+        run: dotnet test tests/CheatChecker.UnitTests -c Release --no-build --logger "trx;LogFileName=unit.trx" --logger "console;verbosity=normal" --results-directory TestResults
+
+      - name: Integration tests (CI-available)
+        run: dotnet test tests/CheatChecker.IntegrationTests -c Release --no-build --logger "trx;LogFileName=integration.trx" --results-directory TestResults
+
+      - name: Security tests (incl. production signature DB checks)
+        run: dotnet test tests/CheatChecker.SecurityTests -c Release --no-build --logger "trx;LogFileName=security.trx" --results-directory TestResults
+
+      - name: UI logic tests
+        run: dotnet test tests/CheatChecker.UiTests -c Release --no-build --logger "trx;LogFileName=ui.trx" --results-directory TestResults
+
+      - name: Test summary
+        if: always()
+        shell: pwsh
+        run: |
+          $total=0;$passed=0;$failed=0;$skipped=0
+          Get-ChildItem TestResults -Filter *.trx | ForEach-Object {
+            [xml]$x = Get-Content $_.FullName
+            $c = $x.TestRun.ResultSummary.Counters
+            $total+=[int]$c.total; $passed+=[int]$c.passed; $failed+=[int]$c.failed; $skipped+=[int]$c.notExecuted
+            "| $($_.BaseName) | $($c.total) | $($c.passed) | $($c.failed) | $($c.notExecuted) |" | Out-File -Append summary.md
+          }
+          "## Tests`n| Suite | Total | Passed | Failed | Skipped |`n|---|---|---|---|---|" + "`n" + (Get-Content summary.md -Raw) + "| **All** | $total | $passed | $failed | $skipped |" | Out-File $env:GITHUB_STEP_SUMMARY -Append
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: TestResults
+
+      - name: Publish self-contained single-file EXE
+        run: dotnet publish src/CheatChecker.App/CheatChecker.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:PublishTrimmed=false -o publish
+
+      - name: Verify release contents
+        shell: pwsh
+        run: |
+          if (-not (Test-Path publish/CheatChecker.exe)) { throw 'CheatChecker.exe missing' }
+          $bad = Get-ChildItem publish -Recurse | Where-Object { $_.Name -match '\.(pem|pfx|p12|key)$' -or $_.Name -match 'test' }
+          if ($bad) { throw "Forbidden files in release: $($bad.Name -join ', ')" }
+          $h = (Get-FileHash publish/CheatChecker.exe -Algorithm SHA256).Hash.ToLower()
+          "$h  CheatChecker.exe" | Set-Content publish/checksums.txt -Encoding ascii
+          "EXE SHA-256: ``$h`` size: $((Get-Item publish/CheatChecker.exe).Length) bytes" | Out-File $env:GITHUB_STEP_SUMMARY -Append
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CheatChecker-win-x64
+          path: |
+            publish/CheatChecker.exe
+            publish/checksums.txt

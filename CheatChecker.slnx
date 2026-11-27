@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CheatChecker.Core/CheatChecker.Core.csproj" />
+    <Project Path="src/CheatChecker.Windows/CheatChecker.Windows.csproj" />
+    <Project Path="src/CheatChecker.Signatures/CheatChecker.Signatures.csproj" />
+    <Project Path="src/CheatChecker.Evidence/CheatChecker.Evidence.csproj" />
+    <Project Path="src/CheatChecker.Scanners/CheatChecker.Scanners.csproj" />
+    <Project Path="src/CheatChecker.Reporting/CheatChecker.Reporting.csproj" />
+    <Project Path="src/CheatChecker.Storage/CheatChecker.Storage.csproj" />
+    <Project Path="src/CheatChecker.App/CheatChecker.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CheatChecker.UnitTests/CheatChecker.UnitTests.csproj" />
+    <Project Path="tests/CheatChecker.IntegrationTests/CheatChecker.IntegrationTests.csproj" />
+    <Project Path="tests/CheatChecker.SecurityTests/CheatChecker.SecurityTests.csproj" />
+    <Project Path="tests/CheatChecker.UiTests/CheatChecker.UiTests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <Compile Include="..\Shared\TestKit.cs" Link="TestKit.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\CheatChecker.Core\CheatChecker.Core.csproj" />
+    <ProjectReference Include="..\..\src\CheatChecker.Signatures\CheatChecker.Signatures.csproj" />
+    <ProjectReference Include="..\..\src\CheatChecker.Evidence\CheatChecker.Evidence.csproj" />
+    <ProjectReference Include="..\..\src\CheatChecker.Reporting\CheatChecker.Reporting.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>CheatChecker</AssemblyName>
+    <RootNamespace>CheatChecker.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Self-contained single-file settings are applied at publish time (scripts/build.ps1, release.yml)
+         so that test projects can reference this project. -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <PublishTrimmed>false</PublishTrimmed>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CheatChecker.Core\CheatChecker.Core.csproj" />
+    <ProjectReference Include="..\CheatChecker.Windows\CheatChecker.Windows.csproj" />
+    <ProjectReference Include="..\CheatChecker.Signatures\CheatChecker.Signatures.csproj" />
+    <ProjectReference Include="..\CheatChecker.Evidence\CheatChecker.Evidence.csproj" />
+    <ProjectReference Include="..\CheatChecker.Scanners\CheatChecker.Scanners.csproj" />
+    <ProjectReference Include="..\CheatChecker.Reporting\CheatChecker.Reporting.csproj" />
+    <ProjectReference Include="..\CheatChecker.Storage\CheatChecker.Storage.csproj" />
+  </ItemGroup>
+</Project>

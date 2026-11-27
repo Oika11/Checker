@@ -1,0 +1,25 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+artifacts/
+publish/
+# Secrets — never commit
+*.pem
+*.pfx
+*.p12
+*.key
+*.snk
+.env
+*apikey*
+# Player reports / private evidence
+reports/
+*.cheatchecker-report.json
+cheatchecker-*.html
+cheatchecker-*.json
+cheatchecker-*.txt
+cases.db
+# Real prohibited binaries must never be committed
+samples/

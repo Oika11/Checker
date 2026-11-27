@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><RootNamespace>CheatChecker.Correlation</RootNamespace></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CheatChecker.Core\CheatChecker.Core.csproj" />
+  </ItemGroup>
+</Project>

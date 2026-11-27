@@ -1,0 +1,18 @@
+{
+  "SchemaVersion": 1,
+  "DatabaseVersion": "2026.11.28-empty",
+  "CreatedAt": "2026-11-28T00:00:00+00:00",
+  "ValidUntil": null,
+  "IsTestDatabase": false,
+  "Signatures": [],
+  "Allowlist": [],
+  "History": [
+    {
+      "At": "2026-11-28T00:00:00+00:00",
+      "Actor": "build",
+      "Action": "Create",
+      "TargetId": "",
+      "Details": "Пустая production-база: проверенные сигнатуры с документированным происхождением отсутствуют. Хеши не выдумываются."
+    }
+  ]
+}

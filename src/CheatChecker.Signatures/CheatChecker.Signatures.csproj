@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><RootNamespace>CheatChecker.Signatures</RootNamespace></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CheatChecker.Core\CheatChecker.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Public keys only. Private signing keys must never be committed. -->
+    <EmbeddedResource Include="..\..\signatures\trusted_public_keys.json" LogicalName="trusted_public_keys.json" />
+    <EmbeddedResource Include="..\..\signatures\production.json" LogicalName="production.json" />
+    <EmbeddedResource Include="..\..\signatures\production.json.sig" LogicalName="production.json.sig" Condition="Exists('..\..\signatures\production.json.sig')" />
+  </ItemGroup>
+</Project>
