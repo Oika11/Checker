@@ -17,8 +17,8 @@
       <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0">
         <TextBlock Text="&#xE72E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" Foreground="{StaticResource Primary}" VerticalAlignment="Center"/>
         <TextBlock Text="CHEATCHECKER" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center"/>
-        <TextBlock Text="  Administrative Inspection System" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
-        <TextBlock Text="{Binding AppVersion, StringFormat=  v{0}}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
+        <TextBlock Text="Administrative Inspection System" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+        <TextBlock Text="{Binding AppVersion, StringFormat=v{0}}" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="10,0,0,0"/>
       </StackPanel>
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" WindowChrome.IsHitTestVisibleInChrome="True">
         <CheckBox Content="Expert Mode" IsChecked="{Binding ExpertMode}" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="Показывать неизвестные файлы и технические подробности"/>
